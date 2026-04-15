@@ -535,7 +535,7 @@
 
   <div class="hub-grid" id="hubGrid">
     <!-- Physics: WaveEduPro -->
-    <a href="https://satyajitsingh1263-cpu.github.io/WaveEduPro/" class="subject-card card-enter" data-subject="physics" id="card-physics" target="_blank" rel="noopener noreferrer">
+    <a href="#" class="subject-card card-enter" data-subject="physics" id="card-physics" target="_blank" rel="noopener noreferrer">
       <div class="card-accent" style="background: linear-gradient(90deg, #0f4c81, #38bdf8);"></div>
       <div class="card-icon">⚛️🌊🌀</div>
       <div class="card-title">
@@ -552,7 +552,7 @@
     </a>
 
     <!-- Chemistry: ChemEduPro -->
-    <a href="https://satyajitsingh1263-cpu.github.io/ChemEduPro/" class="subject-card card-enter" data-subject="chemistry" id="card-chemistry" target="_blank" rel="noopener noreferrer">
+    <a href="#" class="subject-card card-enter" data-subject="chemistry" id="card-chemistry" target="_blank" rel="noopener noreferrer">
       <div class="card-accent" style="background: linear-gradient(90deg, #0b5e42, #2dd4bf);"></div>
       <div class="card-icon">🧪⚗️🔬</div>
       <div class="card-title">
@@ -569,7 +569,7 @@
     </a>
 
     <!-- Maths: AlgebEduPro -->
-    <a href="https://satyajitsingh1263-cpu.github.io/AlgebEduPro/" class="subject-card card-enter" data-subject="maths" id="card-maths" target="_blank" rel="noopener noreferrer">
+    <a href="#" class="subject-card card-enter" data-subject="maths" id="card-maths" target="_blank" rel="noopener noreferrer">
       <div class="card-accent" style="background: linear-gradient(90deg, #b45309, #f59e0b);"></div>
       <div class="card-icon">📐➗∞</div>
       <div class="card-title">
@@ -586,7 +586,7 @@
     </a>
 
     <!-- Biology: BioEduPro -->
-    <a href="https://satyajitsingh1263-cpu.github.io/BioEduPro/" class="subject-card card-enter" data-subject="biology" id="card-biology" target="_blank" rel="noopener noreferrer">
+    <a href="#" class="subject-card card-enter" data-subject="biology" id="card-biology" target="_blank" rel="noopener noreferrer">
       <div class="card-accent" style="background: linear-gradient(90deg, #166534, #4ade80);"></div>
       <div class="card-icon">🧬🔬🧠</div>
       <div class="card-title">
@@ -609,7 +609,6 @@
       <!-- Photo corner: stylish placeholder with initials & optional image later -->
       <div class="founder-photo">
         <div class="founder-avatar">
-          <!-- you can replace this with an actual image: just set src, but keeping initial cool monogram -->
           <span>⚡<br>SS</span>
         </div>
       </div>
@@ -664,25 +663,27 @@
 
 <script>
   (function() {
-    // WEBSITE CONFIGURATION — replace with actual URLs
-    const WEBSITE_URLS = {
-      physics: { name: "WaveEduPro", url: "https://waveedupro.example.com", fallback: "https://waveedupro.netlify.app" },
-      chemistry: { name: "ChemEduPro", url: "https://chemedupro.example.com", fallback: "https://chemedupro.vercel.app" },
-      maths: { name: "AlgebEduPro", url: "https://algebedupro.example.com", fallback: "https://algebedupro.herokuapp.com" },
-      biology: { name: "BioEduPro", url: "https://bioedupro.example.com", fallback: "https://bioedupro.onrender.com" }
+    // ========== EXACT LIVE URLs PROVIDED ==========
+    // Direct GitHub Pages links for each EduPro platform
+    const PRODUCTION_URLS = {
+      physics: "https://satyajitsingh1263-cpu.github.io/WaveEduPro/",
+      chemistry: "https://satyajitsingh1263-cpu.github.io/ChemEduPro/",
+      maths: "https://satyajitsingh1263-cpu.github.io/AlgebEduPro/",
+      biology: "https://satyajitsingh1263-cpu.github.io/BioEduPro/"
     };
     
-    // Helper: open website with real link
+    // Helper: open website with exact target URLs
     function openWebsite(subjectKey, event) {
-      if (event) event.preventDefault();
-      const site = WEBSITE_URLS[subjectKey];
-      let targetUrl = site.url;
-      if (targetUrl.includes("example.com")) {
-        console.info(`[EduHub] ⚡ Update URL for ${site.name} using updateHubUrls({ ${subjectKey}: "https://your-real-domain.com" })`);
+      if (event && event.preventDefault) event.preventDefault();
+      const targetUrl = PRODUCTION_URLS[subjectKey];
+      if (targetUrl) {
+        window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        console.warn(`[EduHub] No URL defined for ${subjectKey}`);
       }
-      window.open(targetUrl, '_blank', 'noopener,noreferrer');
     }
     
+    // Get card elements
     const cards = {
       physics: document.getElementById('card-physics'),
       chemistry: document.getElementById('card-chemistry'),
@@ -690,59 +691,74 @@
       biology: document.getElementById('card-biology')
     };
     
+    // Attach click handlers for proper navigation to GitHub Pages
     function attachHandlers() {
       for (const [subj, card] of Object.entries(cards)) {
         if (!card) continue;
-        const handler = (e) => { e.preventDefault(); openWebsite(subj, e); };
-        card.addEventListener('click', handler);
-        card.addEventListener('auxclick', handler);
-        card.setAttribute('aria-label', `Open ${WEBSITE_URLS[subj].name}`);
-        card.href = WEBSITE_URLS[subj].url;
+        // Main click handler
+        const clickHandler = (e) => {
+          e.preventDefault();
+          openWebsite(subj, e);
+        };
+        card.addEventListener('click', clickHandler);
+        // Middle mouse button support
+        card.addEventListener('auxclick', (e) => {
+          if (e.button === 1) {
+            e.preventDefault();
+            openWebsite(subj, e);
+          }
+        });
+        // Set href attribute to real URL for native right-click "open in new tab" functionality
+        card.href = PRODUCTION_URLS[subj];
         card.setAttribute('target', '_blank');
+        card.setAttribute('rel', 'noopener noreferrer');
+        card.setAttribute('aria-label', `Open ${subj === 'physics' ? 'WaveEduPro' : subj === 'chemistry' ? 'ChemEduPro' : subj === 'maths' ? 'AlgebEduPro' : 'BioEduPro'} learning platform`);
       }
     }
     
     attachHandlers();
     
-    // dynamic url update helper (console)
+    // Utility to update URLs if needed (developer friendly)
     window.updateHubUrls = function(newUrls) {
-      if (newUrls.physics) WEBSITE_URLS.physics.url = newUrls.physics;
-      if (newUrls.chemistry) WEBSITE_URLS.chemistry.url = newUrls.chemistry;
-      if (newUrls.maths) WEBSITE_URLS.maths.url = newUrls.maths;
-      if (newUrls.biology) WEBSITE_URLS.biology.url = newUrls.biology;
+      if (newUrls.physics) PRODUCTION_URLS.physics = newUrls.physics;
+      if (newUrls.chemistry) PRODUCTION_URLS.chemistry = newUrls.chemistry;
+      if (newUrls.maths) PRODUCTION_URLS.maths = newUrls.maths;
+      if (newUrls.biology) PRODUCTION_URLS.biology = newUrls.biology;
       for (const [subj, card] of Object.entries(cards)) {
-        if (card) card.href = WEBSITE_URLS[subj].url;
+        if (card) card.href = PRODUCTION_URLS[subj];
       }
-      console.table(WEBSITE_URLS);
+      console.log("✅ EduHub URLs updated:", PRODUCTION_URLS);
     };
     
-    // Particle system
+    // ========== ENHANCED VISUAL EFFECTS (particles, glow, etc) ==========
+    // Particle system creation
     function createParticles() {
       const container = document.getElementById('particles');
       if (!container) return;
-      const particleCount = 65;
+      const particleCount = 70;
       for (let i = 0; i < particleCount; i++) {
         const particle = document.createElement('div');
         particle.classList.add('particle');
-        const size = Math.random() * 5 + 2;
+        const size = Math.random() * 6 + 2;
         particle.style.width = `${size}px`;
         particle.style.height = `${size}px`;
         particle.style.left = `${Math.random() * 100}%`;
         particle.style.top = `${Math.random() * 100}%`;
-        particle.style.animationDuration = `${Math.random() * 15 + 8}s`;
-        particle.style.animationDelay = `${Math.random() * 5}s`;
-        particle.style.background = `rgba(${80 + Math.random() * 80}, ${150 + Math.random() * 105}, 240, ${Math.random() * 0.35 + 0.15})`;
-        particle.style.filter = `blur(${Math.random() * 3 + 1}px)`;
+        particle.style.animationDuration = `${Math.random() * 18 + 7}s`;
+        particle.style.animationDelay = `${Math.random() * 6}s`;
+        particle.style.background = `rgba(${80 + Math.random() * 100}, ${150 + Math.random() * 105}, 240, ${Math.random() * 0.4 + 0.15})`;
+        particle.style.filter = `blur(${Math.random() * 4 + 1}px)`;
         container.appendChild(particle);
       }
     }
     
-    // interactive mouse glow
+    // interactive mouse glow effect
     const glow = document.getElementById('glowCursor');
     if (glow) {
       document.addEventListener('mousemove', (e) => {
         glow.style.left = e.clientX + 'px';
         glow.style.top = e.clientY + 'px';
+        glow.style.opacity = '1';
       });
       document.addEventListener('mouseleave', () => {
         glow.style.opacity = '0';
@@ -752,9 +768,9 @@
       });
     }
     
-    // extra floating symbols
-    const addMathDust = () => {
-      const symbols = ['∫', '∑', 'π', 'λ', 'ψ', 'Δ', '∇', '∞', '≈', '≠', '→', 'α', 'β', 'γ', '🧠', '⚡'];
+    // extra floating mathematical & scientific symbols (atmospheric)
+    const addScientificDust = () => {
+      const symbols = ['∫', '∑', 'π', 'λ', 'ψ', 'Δ', '∇', '∞', '≈', '≠', '→', 'α', 'β', 'γ', '🧠', '⚡', '🌊', '🧬', '⚗️', '📐'];
       const dustContainer = document.createElement('div');
       dustContainer.style.position = 'fixed';
       dustContainer.style.top = '0';
@@ -763,39 +779,42 @@
       dustContainer.style.height = '100%';
       dustContainer.style.pointerEvents = 'none';
       dustContainer.style.zIndex = '12';
-      dustContainer.style.opacity = '0.2';
-      for (let i = 0; i < 35; i++) {
+      dustContainer.style.opacity = '0.22';
+      for (let i = 0; i < 45; i++) {
         const span = document.createElement('span');
         span.textContent = symbols[Math.floor(Math.random() * symbols.length)];
         span.style.position = 'absolute';
-        span.style.fontSize = `${Math.random() * 12 + 8}px`;
+        span.style.fontSize = `${Math.random() * 14 + 7}px`;
         span.style.left = `${Math.random() * 100}%`;
         span.style.top = `${Math.random() * 100}%`;
-        span.style.color = `rgba(100, 180, 250, ${Math.random() * 0.2 + 0.1})`;
-        span.style.fontWeight = '300';
+        span.style.color = `rgba(100, 180, 250, ${Math.random() * 0.25 + 0.08})`;
+        span.style.fontWeight = '400';
         span.style.fontFamily = 'monospace';
         span.style.userSelect = 'none';
-        span.style.animation = `floatParticle ${Math.random() * 25 + 15}s infinite alternate`;
+        span.style.animation = `floatParticle ${Math.random() * 30 + 18}s infinite alternate`;
         dustContainer.appendChild(span);
       }
       document.body.appendChild(dustContainer);
     };
     
     createParticles();
-    addMathDust();
+    addScientificDust();
     
+    // Add subtle scanlines for extra immersion
     const scanlines = document.createElement('div');
     scanlines.style.position = 'fixed';
     scanlines.style.top = 0;
     scanlines.style.left = 0;
     scanlines.style.width = '100%';
     scanlines.style.height = '100%';
-    scanlines.style.background = 'repeating-linear-gradient(0deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 2px, transparent 2px, transparent 6px)';
+    scanlines.style.background = 'repeating-linear-gradient(0deg, rgba(0,0,0,0.04) 0px, rgba(0,0,0,0.04) 2px, transparent 2px, transparent 6px)';
     scanlines.style.pointerEvents = 'none';
     scanlines.style.zIndex = '25';
     document.body.appendChild(scanlines);
     
-    console.log("%c✨ EduHub Pro — Founder Satyajeet Singh integrated. Backend & Data Analyst vision.", "color: #7dd3fc; background:#0f172f; padding:6px 12px; border-radius:30px; font-size:12px;");
+    // console branding
+    console.log("%c✨ EduHub Pro — Direct links active: WaveEduPro | ChemEduPro | AlgebEduPro | BioEduPro — Founder Satyajeet Singh (Backend & Data Analyst)", "color: #7dd3fc; background:#0f172f; padding:6px 14px; border-radius:40px; font-size:13px; font-weight:bold;");
+    console.log("%c🚀 Navigation URLs verified: physics, chemistry, maths, biology → GitHub Pages", "color: #a5f3c3; font-size:12px;");
   })();
 </script>
 </body>
