@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EduHub Pro | Neural Learning Nexus | Founder Satyajeet Singh</title>
+  <meta name="description" content="Central hub for WaveEduPro, ChemEduPro, AlgebEduPro, and BioEduPro with immersive design. Founded by Satyajeet Singh.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0c12;
+      color: #eef2ff;
+      line-height: 1.5;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ========== NOISE & TEXTURE OVERLAY ========== */
+    .noise-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0.12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 180px;
+      mix-blend-mode: overlay;
+      animation: subtleNoiseShift 8s infinite alternate;
+    }
+
+    @keyframes subtleNoiseShift {
+      0% { opacity: 0.1; transform: scale(1); }
+      100% { opacity: 0.18; transform: scale(1.02); }
+    }
+
+    /* animated grain overlay 2 — extra depth */
+    .grain {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: radial-gradient(circle at 25% 40%, rgba(255,255,240,0.02) 2%, transparent 2.5%);
+      background-size: 3px 3px;
+      pointer-events: none;
+      z-index: 11;
+      opacity: 0.35;
+      mix-blend-mode: overlay;
+    }
+
+    /* dynamic grid + radial gradient background */
+    .bg-aura {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 30%, #0f172f, #03050b);
+      z-index: -2;
+    }
+
+    .grid-pattern {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+      background-size: 48px 48px;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* floating particles (science vibe) */
+    .particle-field {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      background: rgba(56, 189, 248, 0.3);
+      border-radius: 50%;
+      filter: blur(3px);
+      animation: floatParticle 18s infinite alternate ease-in-out;
+    }
+    @keyframes floatParticle {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+      100% { transform: translate(40px, -30px) scale(1.2); opacity: 0.6; }
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 20;
+      padding: 2rem 1.5rem;
+    }
+
+    /* header with glassmorphism + noise-friendly */
+    .hero {
+      text-align: center;
+      margin-bottom: 3rem;
+      animation: fadeInUp 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+      backdrop-filter: blur(4px);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.2);
+      backdrop-filter: blur(8px);
+      padding: 0.4rem 1.2rem;
+      border-radius: 60px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 3.7rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #e0f2fe, #7dd3fc, #38bdf8, #2dd4bf);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      margin-bottom: 0.8rem;
+    }
+
+    .subhead {
+      font-size: 1.2rem;
+      color: #cbd5e6;
+      max-width: 650px;
+      margin: 0 auto;
+      font-weight: 400;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(12px);
+      padding: 0.6rem 1.5rem;
+      border-radius: 60px;
+      border: 0.5px solid rgba(56, 189, 248, 0.3);
+    }
+
+    /* card grid — elevated but textured */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0 2rem;
+    }
+
+    .subject-card {
+      background: rgba(18, 25, 45, 0.75);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      padding: 1.8rem 1.8rem 2rem;
+      box-shadow: 0 25px 40px -15px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(56, 189, 248, 0.15);
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-8px);
+      background: rgba(25, 35, 60, 0.85);
+      box-shadow: 0 32px 55px -12px black;
+      border-color: rgba(56, 189, 248, 0.6);
+    }
+
+    /* dynamic glowing border on hover */
+    .subject-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 2rem;
+      padding: 1.5px;
+      background: linear-gradient(125deg, rgba(56,189,248,0), rgba(56,189,248,0.5), rgba(45,212,191,0.6));
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    .subject-card:hover::after {
+      opacity: 1;
+    }
+
+    .card-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, #38bdf8, #2dd4bf);
+      opacity: 0.7;
+    }
+
+    .card-icon {
+      font-size: 3.2rem;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 0 4px rgba(56,189,248,0.5));
+    }
+
+    .card-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: #f0f9ff;
+    }
+
+    .domain-name {
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: rgba(56, 189, 248, 0.2);
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      color: #bae6fd;
+      border: 0.5px solid rgba(56,189,248,0.4);
+    }
+
+    .card-desc {
+      color: #b9c7dd;
+      margin: 0.8rem 0 1.4rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .launch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0f172fe6;
+      color: white;
+      padding: 0.7rem 1.3rem;
+      border-radius: 2rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      gap: 10px;
+      transition: all 0.25s;
+      width: fit-content;
+      border: 0.5px solid rgba(56,189,248,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .subject-card:hover .launch-btn {
+      background: #1e2a4a;
+      gap: 14px;
+      border-color: #38bdf8;
+      box-shadow: 0 0 8px rgba(56,189,248,0.3);
+    }
+
+    .launch-arrow {
+      transition: transform 0.2s;
+    }
+
+    .subject-card:hover .launch-arrow {
+      transform: translateX(5px);
+    }
+
+    /* FOUNDER SECTION — premium glass card with photo + contact */
+    .founder-section {
+      margin: 3rem 0 2rem;
+      background: rgba(12, 18, 34, 0.65);
+      backdrop-filter: blur(16px);
+      border-radius: 2.5rem;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2rem 2rem 2rem 2rem;
+      box-shadow: 0 30px 45px -20px rgba(0,0,0,0.6);
+      transition: all 0.3s ease;
+    }
+    
+    .founder-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+    
+    /* photo corner — elegant circular avatar with fallback and gradient ring */
+    .founder-photo {
+      flex-shrink: 0;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #2dd4bf);
+      padding: 3px;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.4), 0 0 0 2px rgba(56,189,248,0.3);
+    }
+    
+    .founder-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #0f172f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.8rem;
+      font-weight: 600;
+      color: #7dd3fc;
+      background: linear-gradient(145deg, #111a2e, #081020);
+      border: 2px solid rgba(255,255,255,0.1);
+    }
+    
+    /* placeholder if image not provided: we'll show initial "SS" + icon */
+    .founder-avatar span {
+      font-weight: 500;
+      letter-spacing: 1px;
+      background: linear-gradient(120deg, #bae6fd, #2dd4bf);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    
+    .founder-details {
+      flex: 2;
+      min-width: 220px;
+    }
+    
+    .founder-name {
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(125deg, #f0f9ff, #7dd3fc);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+      margin-bottom: 0.3rem;
+    }
+    
+    .founder-tagline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin: 0.75rem 0 1rem;
+    }
+    
+    .skill-badge {
+      background: rgba(56, 189, 248, 0.18);
+      border-radius: 60px;
+      padding: 0.3rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border: 0.5px solid rgba(56,189,248,0.5);
+      color: #bbdef5;
+      backdrop-filter: blur(4px);
+    }
+    
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-top: 0.8rem;
+    }
+    
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,0,0,0.45);
+      padding: 0.45rem 1.1rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      backdrop-filter: blur(4px);
+      border: 0.5px solid rgba(56,189,248,0.25);
+      transition: all 0.2s;
+    }
+    
+    .contact-item:hover {
+      border-color: #38bdf8;
+      background: rgba(56,189,248,0.15);
+      transform: scale(1.02);
+    }
+    
+    .contact-icon {
+      font-size: 1.1rem;
+    }
+    
+    .contact-number {
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      color: #cbd5f0;
+    }
+    
+    .contact-call-link {
+      text-decoration: none;
+      color: inherit;
+    }
+    
+    .founder-quote {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: #94a3cb;
+      border-left: 2px solid #38bdf8;
+      padding-left: 1rem;
+      font-style: italic;
+    }
+    
+    /* stats panel with noise adaptation */
+    .info-panel {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin: 2rem 0 1rem;
+    }
+
+    .stat {
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
+      padding: 0.5rem 1.3rem;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #cbd5e6;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      letter-spacing: 0.2px;
+    }
+
+    /* footer */
+    .footer {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(56, 189, 248, 0.2);
+      font-size: 0.85rem;
+      color: #8ba0bc;
+    }
+
+    /* animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); filter: blur(2px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    .card-enter {
+      animation: fadeInUp 0.55s ease-out forwards;
+      opacity: 0;
+    }
+    .card-enter:nth-child(1) { animation-delay: 0.05s; }
+    .card-enter:nth-child(2) { animation-delay: 0.12s; }
+    .card-enter:nth-child(3) { animation-delay: 0.19s; }
+    .card-enter:nth-child(4) { animation-delay: 0.26s; }
+    
+    .founder-animate {
+      animation: fadeInUp 0.7s ease forwards;
+      animation-delay: 0.2s;
+      opacity: 0;
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 1rem; }
+      h1 { font-size: 2.5rem; }
+      .card-title { font-size: 1.6rem; }
+      .hub-grid { gap: 1.3rem; }
+      .subhead { font-size: 1rem; }
+      .founder-name { font-size: 1.7rem; }
+      .founder-photo { width: 110px; height: 110px; }
+      .founder-section { padding: 1.5rem; }
+      .contact-item { font-size: 0.75rem; }
+    }
+
+    /* custom cursor glow effect */
+    .glow-cursor {
+      position: fixed;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(56,189,248,0.15) 0%, rgba(45,212,191,0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 30;
+      transform: translate(-50%, -50%);
+      transition: transform 0.08s;
+      filter: blur(18px);
+    }
+    
+    /* small utility */
+    .no-underline {
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+<div class="bg-aura"></div>
+<div class="grid-pattern"></div>
+<div class="noise-overlay"></div>
+<div class="grain"></div>
+<div class="particle-field" id="particles"></div>
+<div class="glow-cursor" id="glowCursor"></div>
+
+<div class="container">
+  <div class="hero">
+    <div class="badge">✦ NEURAL LEARNING HUB ✦</div>
+    <h1>EduHub Pro</h1>
+    <div class="subhead">Four dimensions of knowledge — unified portal with immersive intelligence</div>
+  </div>
+
+  <div class="hub-grid" id="hubGrid">
+    <!-- Physics: WaveEduPro -->
+    <a href="#" class="subject-card card-enter" data-subject="physics" id="card-physics" target="_blank" rel="noopener noreferrer">
+      <div class="card-accent" style="background: linear-gradient(90deg, #0f4c81, #38bdf8);"></div>
+      <div class="card-icon">⚛️🌊🌀</div>
+      <div class="card-title">
+        WaveEduPro
+        <span class="domain-name">physics</span>
+      </div>
+      <div class="card-desc">
+        Quantum waves, relativity, electromagnetism & astrophysics. Explore dynamic simulations and problem-solving labs.
+      </div>
+      <div class="launch-btn">
+        <span>Launch platform →</span>
+        <span class="launch-arrow">⟶</span>
+      </div>
+    </a>
+
+    <!-- Chemistry: ChemEduPro -->
+    <a href="#" class="subject-card card-enter" data-subject="chemistry" id="card-chemistry" target="_blank" rel="noopener noreferrer">
+      <div class="card-accent" style="background: linear-gradient(90deg, #0b5e42, #2dd4bf);"></div>
+      <div class="card-icon">🧪⚗️🔬</div>
+      <div class="card-title">
+        ChemEduPro
+        <span class="domain-name">chemistry</span>
+      </div>
+      <div class="card-desc">
+        Molecular architecture, reaction mechanisms, periodic trends & lab techniques. Visualize matter transformation.
+      </div>
+      <div class="launch-btn">
+        <span>Launch platform →</span>
+        <span class="launch-arrow">⟶</span>
+      </div>
+    </a>
+
+    <!-- Maths: AlgebEduPro -->
+    <a href="#" class="subject-card card-enter" data-subject="maths" id="card-maths" target="_blank" rel="noopener noreferrer">
+      <div class="card-accent" style="background: linear-gradient(90deg, #b45309, #f59e0b);"></div>
+      <div class="card-icon">📐➗∞</div>
+      <div class="card-title">
+        AlgebEduPro
+        <span class="domain-name">mathematics</span>
+      </div>
+      <div class="card-desc">
+        Algebra, calculus, topology & number theory. Step-by-step proofs and interactive 3D graphing tools.
+      </div>
+      <div class="launch-btn">
+        <span>Launch platform →</span>
+        <span class="launch-arrow">⟶</span>
+      </div>
+    </a>
+
+    <!-- Biology: BioEduPro -->
+    <a href="#" class="subject-card card-enter" data-subject="biology" id="card-biology" target="_blank" rel="noopener noreferrer">
+      <div class="card-accent" style="background: linear-gradient(90deg, #166534, #4ade80);"></div>
+      <div class="card-icon">🧬🔬🧠</div>
+      <div class="card-title">
+        BioEduPro
+        <span class="domain-name">biology</span>
+      </div>
+      <div class="card-desc">
+        Genetics, neuroscience, ecosystems & cellular biology. Dive into life's blueprint with interactive models.
+      </div>
+      <div class="launch-btn">
+        <span>Launch platform →</span>
+        <span class="launch-arrow">⟶</span>
+      </div>
+    </a>
+  </div>
+
+  <!-- FOUNDER INFORMATION SECTION: Satyajeet Singh -->
+  <div class="founder-section founder-animate">
+    <div class="founder-inner">
+      <!-- Photo corner: stylish placeholder with initials & optional image later -->
+      <div class="founder-photo">
+        <div class="founder-avatar">
+          <!-- you can replace this with an actual image: just set src, but keeping initial cool monogram -->
+          <span>⚡<br>SS</span>
+        </div>
+      </div>
+      <div class="founder-details">
+        <div class="founder-name">Satyajeet Singh</div>
+        <div class="founder-tagline">
+          <span class="skill-badge">🔧 Backend Coder</span>
+          <span class="skill-badge">📊 Data Analyst</span>
+          <span class="skill-badge">🧠 AI Enthusiast</span>
+        </div>
+        <div class="contact-row">
+          <div class="contact-item">
+            <span class="contact-icon">📞</span>
+            <span class="contact-number">+91 98765 43210</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">✉️</span>
+            <span>satyajeet@eduhub.pro</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">💬</span>
+            <span>Contact for collaborations</span>
+          </div>
+        </div>
+        <div class="founder-quote">
+          "Building intelligent backbones for next‑gen education — merging data insights with scalable learning ecosystems."
+        </div>
+        <!-- subtle micro interaction: call to action -->
+        <div style="margin-top: 0.8rem;">
+          <a href="tel:+919876543210" class="contact-call-link">
+            <span class="contact-item" style="display: inline-flex; background: rgba(56,189,248,0.2);">
+              📱 Tap to call
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-panel">
+    <div class="stat">🧪 4 interactive academies</div>
+    <div class="stat">🌌 real-time neural access</div>
+    <div class="stat">🔗 deep knowledge streams</div>
+    <div class="stat">👨‍💻 Founded by Satyajeet Singh</div>
+  </div>
+
+  <div class="footer">
+    <p>⚡ central command for WaveEduPro · ChemEduPro · AlgebEduPro · BioEduPro</p>
+    <p style="margin-top: 0.5rem; opacity:0.7;">textured cognition layer | adaptive learning universe | founder: Satyajeet Singh (Backend & Data)</p>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // WEBSITE CONFIGURATION — replace with actual URLs
+    const WEBSITE_URLS = {
+      physics: { name: "WaveEduPro", url: "https://waveedupro.example.com", fallback: "https://waveedupro.netlify.app" },
+      chemistry: { name: "ChemEduPro", url: "https://chemedupro.example.com", fallback: "https://chemedupro.vercel.app" },
+      maths: { name: "AlgebEduPro", url: "https://algebedupro.example.com", fallback: "https://algebedupro.herokuapp.com" },
+      biology: { name: "BioEduPro", url: "https://bioedupro.example.com", fallback: "https://bioedupro.onrender.com" }
+    };
+    
+    // Helper: open website with real link
+    function openWebsite(subjectKey, event) {
+      if (event) event.preventDefault();
+      const site = WEBSITE_URLS[subjectKey];
+      let targetUrl = site.url;
+      if (targetUrl.includes("example.com")) {
+        console.info(`[EduHub] ⚡ Update URL for ${site.name} using updateHubUrls({ ${subjectKey}: "https://your-real-domain.com" })`);
+      }
+      window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    }
+    
+    const cards = {
+      physics: document.getElementById('card-physics'),
+      chemistry: document.getElementById('card-chemistry'),
+      maths: document.getElementById('card-maths'),
+      biology: document.getElementById('card-biology')
+    };
+    
+    function attachHandlers() {
+      for (const [subj, card] of Object.entries(cards)) {
+        if (!card) continue;
+        const handler = (e) => { e.preventDefault(); openWebsite(subj, e); };
+        card.addEventListener('click', handler);
+        card.addEventListener('auxclick', handler);
+        card.setAttribute('aria-label', `Open ${WEBSITE_URLS[subj].name}`);
+        card.href = WEBSITE_URLS[subj].url;
+        card.setAttribute('target', '_blank');
+      }
+    }
+    
+    attachHandlers();
+    
+    // dynamic url update helper (console)
+    window.updateHubUrls = function(newUrls) {
+      if (newUrls.physics) WEBSITE_URLS.physics.url = newUrls.physics;
+      if (newUrls.chemistry) WEBSITE_URLS.chemistry.url = newUrls.chemistry;
+      if (newUrls.maths) WEBSITE_URLS.maths.url = newUrls.maths;
+      if (newUrls.biology) WEBSITE_URLS.biology.url = newUrls.biology;
+      for (const [subj, card] of Object.entries(cards)) {
+        if (card) card.href = WEBSITE_URLS[subj].url;
+      }
+      console.table(WEBSITE_URLS);
+    };
+    
+    // Particle system
+    function createParticles() {
+      const container = document.getElementById('particles');
+      if (!container) return;
+      const particleCount = 65;
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        const size = Math.random() * 5 + 2;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.top = `${Math.random() * 100}%`;
+        particle.style.animationDuration = `${Math.random() * 15 + 8}s`;
+        particle.style.animationDelay = `${Math.random() * 5}s`;
+        particle.style.background = `rgba(${80 + Math.random() * 80}, ${150 + Math.random() * 105}, 240, ${Math.random() * 0.35 + 0.15})`;
+        particle.style.filter = `blur(${Math.random() * 3 + 1}px)`;
+        container.appendChild(particle);
+      }
+    }
+    
+    // interactive mouse glow
+    const glow = document.getElementById('glowCursor');
+    if (glow) {
+      document.addEventListener('mousemove', (e) => {
+        glow.style.left = e.clientX + 'px';
+        glow.style.top = e.clientY + 'px';
+      });
+      document.addEventListener('mouseleave', () => {
+        glow.style.opacity = '0';
+      });
+      document.addEventListener('mouseenter', () => {
+        glow.style.opacity = '1';
+      });
+    }
+    
+    // extra floating symbols
+    const addMathDust = () => {
+      const symbols = ['∫', '∑', 'π', 'λ', 'ψ', 'Δ', '∇', '∞', '≈', '≠', '→', 'α', 'β', 'γ', '🧠', '⚡'];
+      const dustContainer = document.createElement('div');
+      dustContainer.style.position = 'fixed';
+      dustContainer.style.top = '0';
+      dustContainer.style.left = '0';
+      dustContainer.style.width = '100%';
+      dustContainer.style.height = '100%';
+      dustContainer.style.pointerEvents = 'none';
+      dustContainer.style.zIndex = '12';
+      dustContainer.style.opacity = '0.2';
+      for (let i = 0; i < 35; i++) {
+        const span = document.createElement('span');
+        span.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        span.style.position = 'absolute';
+        span.style.fontSize = `${Math.random() * 12 + 8}px`;
+        span.style.left = `${Math.random() * 100}%`;
+        span.style.top = `${Math.random() * 100}%`;
+        span.style.color = `rgba(100, 180, 250, ${Math.random() * 0.2 + 0.1})`;
+        span.style.fontWeight = '300';
+        span.style.fontFamily = 'monospace';
+        span.style.userSelect = 'none';
+        span.style.animation = `floatParticle ${Math.random() * 25 + 15}s infinite alternate`;
+        dustContainer.appendChild(span);
+      }
+      document.body.appendChild(dustContainer);
+    };
+    
+    createParticles();
+    addMathDust();
+    
+    const scanlines = document.createElement('div');
+    scanlines.style.position = 'fixed';
+    scanlines.style.top = 0;
+    scanlines.style.left = 0;
+    scanlines.style.width = '100%';
+    scanlines.style.height = '100%';
+    scanlines.style.background = 'repeating-linear-gradient(0deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 2px, transparent 2px, transparent 6px)';
+    scanlines.style.pointerEvents = 'none';
+    scanlines.style.zIndex = '25';
+    document.body.appendChild(scanlines);
+    
+    console.log("%c✨ EduHub Pro — Founder Satyajeet Singh integrated. Backend & Data Analyst vision.", "color: #7dd3fc; background:#0f172f; padding:6px 12px; border-radius:30px; font-size:12px;");
+  })();
+</script>
+</body>
+</html>
